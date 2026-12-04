@@ -19,7 +19,7 @@ const MENU_ITEMS: { id: SectionId; label: string }[] = [
   { id: 'experience', label: 'Experience' },
   { id: 'work', label: 'Selected Works' },
   { id: 'skills', label: 'Technical Stack' },
-  { id: 'recognition', label: 'Honors & Leadership' },
+  { id: 'recognition', label: 'Honors & Achievements' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];

@@ -18,9 +18,9 @@ export function Experience() {
 
         <div className="track-list">
           {TRACK_RECORD.roles.map((item) => (
-            <article key={`${item.role}-${item.period}`} className="track-row">
+            <article key={`${item.role}-${item.period}`} className="tactile-card track-row">
               <div className="track-meta">
-                <div className="track-period">
+                <div className={`track-period ${item.current ? 'cyan-tag' : 'tactile-pill'}`}>
                   {item.current && <span className="track-live-dot" aria-hidden="true" />}
                   <span>{item.period}</span>
                 </div>

@@ -28,6 +28,8 @@ export interface SkillGroup {
 
 export interface AchievementItem {
   title: string;
+  year: string;
+  scope: string;
   event: string;
   organizer: string;
 }
@@ -208,37 +210,33 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
     title: 'Finalist',
+    year: '2026',
+    scope: 'National Competition',
     event: 'Hacksagon 2026 Nationals',
     organizer: 'IEEE Nationals & IIITM Gwalior',
   },
   {
     title: 'Finalist',
+    year: '2026',
+    scope: 'Hardware & Software',
     event: 'Zyro 2026',
-    organizer: 'KGEC Robotics Society & IEEE KGEC',
+    organizer: 'KGEC Robotics Society & IEEE KGEC Student Branch',
   },
   {
     title: '2nd Runners-Up',
+    year: '2026',
+    scope: 'State-Level Hackathon',
     event: 'Tekathon 2026',
     organizer: 'Techno International Batanagar & IIC',
   },
   {
     title: '2nd Runners-Up',
+    year: '2025',
+    scope: 'Campus Innovation',
     event: 'ShowcaseX 2025',
     organizer: 'Google GDG On Campus RCCIIT',
   },
 ];
-
-export const LEADERSHIP = {
-  organization: 'IgniteX Club, RCCIIT',
-  role: 'App Lead',
-  period: '2026 – Present',
-  history: [
-    { role: 'IoT & Robotics Sub-Core Associate', period: '2025 – 2026' },
-    { role: 'Student Member', period: '2024 – 2025' },
-  ],
-  summary:
-    'Leading club app development initiatives; previously mentored 15+ junior students on building a race & obstacle-avoidance robot for Techtrix.',
-};
 
 export const EDUCATION: EducationItem[] = [
   {

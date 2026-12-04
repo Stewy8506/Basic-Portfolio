@@ -732,23 +732,22 @@ button {
 }
 
 .track-list {
-  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 18px;
 }
 
 .track-row {
   display: grid;
-  grid-template-columns: minmax(210px, 0.95fr) minmax(280px, 1.65fr) minmax(320px, 2.2fr);
-  gap: 20px 48px;
-  padding: 34px 0;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.6fr) minmax(320px, 2.2fr);
+  gap: 20px 40px;
+  padding: 28px 32px;
   align-items: start;
-  transition: background-color 200ms ease;
 }
 
 .track-meta {
   display: grid;
-  gap: 6px;
-  padding-top: 4px;
+  gap: 8px;
+  justify-items: start;
 }
 
 .track-period {
@@ -756,7 +755,7 @@ button {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.05em;
   color: var(--ink);
@@ -980,108 +979,55 @@ button {
   font-weight: 600;
 }
 
-/* Honors & Leadership */
-.honors-grid {
-  align-items: stretch;
+/* Honors & Achievements */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.honors-left {
-  grid-column: 1 / 8;
-}
-
-.honors-right {
-  grid-column: 8 / 13;
-}
-
-.surface-list {
-  overflow: hidden;
-  height: 100%;
+.achievement-card {
+  padding: 30px 32px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
 }
 
-.honor-row {
-  flex: 1;
+.achievement-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  padding: 22px 24px;
-  border-bottom: 1px solid var(--line);
-  transition: background-color 180ms ease;
-}
-
-.honor-row:last-child {
-  border-bottom: none;
-}
-
-@media (hover: hover) {
-  .honor-row:hover {
-    background: #f4fbfe;
-  }
-}
-
-.honor-event {
-  font-size: var(--t-m);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.honor-org {
-  margin-top: 3px;
-  font-size: var(--t-s);
-  color: var(--muted);
-}
-
-.lead-card {
-  padding: 28px;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
   gap: 12px;
 }
 
-.lead-org {
-  margin: 4px 0 0;
+.achievement-scope {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+.achievement-body {
+  display: grid;
+  gap: 6px;
+}
+
+.achievement-event {
+  margin: 0;
   font-size: var(--t-l);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.2;
+  color: var(--ink);
 }
 
-.lead-role {
+.achievement-org {
   margin: 0;
-  font-size: var(--t-m);
-  font-weight: 600;
-  color: var(--accent-deep);
-}
-
-.lead-summary {
-  margin: 4px 0 0;
-  font-size: var(--t-s);
-  color: var(--ink-2);
-  line-height: 1.6;
-}
-
-.lead-history {
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  display: grid;
-  gap: 8px;
-}
-
-.lead-history-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 13px;
+  font-size: var(--t-body);
   color: var(--muted);
-}
-
-.lead-history-period {
-  font-family: var(--font-mono);
+  line-height: 1.5;
 }
 
 /* Education */
@@ -1251,15 +1197,14 @@ button {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .honors-left,
-  .honors-right {
-    grid-column: 1 / -1;
+  .achievements-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .track-row {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    padding: 24px 0;
+    gap: 16px;
+    padding: 24px;
   }
 
   .track-head {
@@ -1311,12 +1256,6 @@ button {
 
   .skills-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .honor-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
   }
 }
 
