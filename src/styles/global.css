@@ -228,15 +228,15 @@ button {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  padding: 5px 12px;
+  padding: 6px 13px;
   border: 1.5px solid var(--border-ink);
   border-radius: 4px;
   background: var(--surface);
   box-shadow: var(--shadow-tactile-sm);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--ink);
 }
 
@@ -244,13 +244,13 @@ button {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border: 1px solid rgba(14, 17, 22, 0.25);
   border-radius: 4px;
   background: rgba(0, 209, 255, 0.2);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 500;
 }
 
@@ -503,7 +503,7 @@ button {
   align-self: end;
   z-index: 3;
   width: 100%;
-  max-width: 390px;
+  max-width: 440px;
   margin-bottom: 18px;
   display: grid;
   gap: 18px;
@@ -534,7 +534,7 @@ button {
 
 .hero-summary {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--t-s);
   line-height: 1.58;
   color: var(--muted);
 }
@@ -662,13 +662,13 @@ button {
 }
 
 .chip {
-  padding: 5px 10px;
+  padding: 6px 12px;
   border-radius: 5px;
   background: #eff4f8;
   border: 1px solid rgba(14, 17, 22, 0.1);
   color: var(--ink-2);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .clean-bullets {
@@ -707,10 +707,10 @@ button {
 
 .track-title {
   margin: 0;
-  font-size: clamp(2.5rem, 1.6rem + 3vw, 4.15rem);
+  font-size: clamp(2.85rem, 1.8rem + 3.4vw, 4.75rem);
   font-weight: 700;
   letter-spacing: -0.045em;
-  line-height: 0.96;
+  line-height: 0.95;
   color: var(--ink);
 }
 
@@ -725,9 +725,9 @@ button {
 
 .track-lead {
   margin: 0;
-  max-width: 34ch;
-  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
-  line-height: 1.5;
+  max-width: 38ch;
+  font-size: clamp(1.125rem, 1rem + 0.35vw, 1.35rem);
+  line-height: 1.48;
   color: var(--ink-2);
 }
 
@@ -737,9 +737,9 @@ button {
 
 .track-row {
   display: grid;
-  grid-template-columns: minmax(190px, 1.05fr) minmax(240px, 1.75fr) minmax(280px, 2.2fr);
-  gap: 18px 36px;
-  padding: 28px 0;
+  grid-template-columns: minmax(210px, 0.95fr) minmax(280px, 1.65fr) minmax(320px, 2.2fr);
+  gap: 20px 48px;
+  padding: 34px 0;
   border-bottom: 1px solid var(--line);
   align-items: start;
   transition: background-color 200ms ease;
@@ -747,8 +747,8 @@ button {
 
 .track-meta {
   display: grid;
-  gap: 4px;
-  padding-top: 3px;
+  gap: 6px;
+  padding-top: 4px;
 }
 
 .track-period {
@@ -756,15 +756,15 @@ button {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--ink);
 }
 
 .track-live-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   background: var(--accent);
   border: 1px solid var(--ink);
@@ -772,34 +772,34 @@ button {
 }
 
 .track-location {
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--muted);
 }
 
 .track-role-col {
   display: grid;
-  gap: 4px;
+  gap: 5px;
 }
 
 .track-role {
   margin: 0;
-  font-size: clamp(1.15rem, 1.04rem + 0.35vw, 1.35rem);
+  font-size: clamp(1.3rem, 1.12rem + 0.55vw, 1.68rem);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--ink);
-  line-height: 1.25;
+  line-height: 1.22;
 }
 
 .track-org {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--accent-deep);
 }
 
 .track-summary {
-  margin: 8px 0 0;
-  font-size: 13.5px;
-  line-height: 1.58;
+  margin: 10px 0 0;
+  font-size: var(--t-s);
+  line-height: 1.6;
   color: var(--muted);
 }
 
@@ -808,9 +808,9 @@ button {
   padding: 2px 0 0;
   list-style: none;
   display: grid;
-  gap: 9px;
-  font-size: 13.5px;
-  line-height: 1.58;
+  gap: 11px;
+  font-size: var(--t-s);
+  line-height: 1.6;
   color: var(--ink-2);
 }
 
