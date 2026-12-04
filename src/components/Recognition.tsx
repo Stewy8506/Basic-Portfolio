@@ -3,42 +3,44 @@ import { ACHIEVEMENTS, LEADERSHIP } from '../data/portfolio';
 export function Recognition() {
   return (
     <section id="recognition" className="chapter">
-      <div className="chapter-inner">
-        <div className="chapter-header">
-          <h2 className="chapter-title">Honors &amp; Leadership</h2>
-          <span className="chapter-index">2024–2026</span>
+      <div className="chapter-inner chapter-center">
+        <div className="sec-head">
+          <span className="sec-eyebrow">Recognition · 2024–2026</span>
+          <h2 className="sec-title">Honors &amp; Leadership</h2>
         </div>
 
-        <div className="grid-12 honors-stage">
-          <div className="honors-col">
-            <h3 className="sub-heading">Hackathons</h3>
-            <ul className="editorial-list">
+        <div className="grid-12 honors-grid">
+          <div className="honors-left">
+            <div className="surface-list">
               {ACHIEVEMENTS.map((item) => (
-                <li key={item.event} className="editorial-row">
+                <div key={item.event} className="honor-row">
                   <div>
-                    <div className="editorial-title">{item.event}</div>
-                    <div className="editorial-sub">{item.organizer}</div>
+                    <div className="honor-event">{item.event}</div>
+                    <div className="honor-org">{item.organizer}</div>
                   </div>
-                  <span className="editorial-badge">{item.title}</span>
-                </li>
+                  <span className="accent-pill">{item.title}</span>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
 
-          <div className="leadership-col">
-            <h3 className="sub-heading">Leadership</h3>
-            <article className="leadership-panel">
-              <div className="leadership-period">{LEADERSHIP.period}</div>
-              <h4 className="leadership-org">{LEADERSHIP.organization}</h4>
-              <p className="leadership-role">{LEADERSHIP.role}</p>
-              <p className="leadership-summary">{LEADERSHIP.summary}</p>
-              <p className="leadership-history">{LEADERSHIP.history}</p>
+          <div className="honors-right">
+            <article className="surface-card lead-card">
+              <span className="accent-pill">{LEADERSHIP.period}</span>
+              <h3 className="lead-org">{LEADERSHIP.organization}</h3>
+              <p className="lead-role">{LEADERSHIP.role}</p>
+              <p className="lead-summary">{LEADERSHIP.summary}</p>
+
+              <div className="lead-history">
+                {LEADERSHIP.history.map((prev) => (
+                  <div key={prev.role} className="lead-history-row">
+                    <span>{prev.role}</span>
+                    <span className="lead-history-period">{prev.period}</span>
+                  </div>
+                ))}
+              </div>
             </article>
           </div>
-        </div>
-
-        <div className="section-foot-note">
-          <span>National &amp; state-level hardware and software competitions</span>
         </div>
       </div>
     </section>

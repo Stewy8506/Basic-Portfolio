@@ -18,10 +18,11 @@ export function Projects() {
 
   return (
     <section id="work" className="chapter">
-      <div className="chapter-inner">
-        <div className="work-top">
-          <div>
-            <h2 className="chapter-title">Selected Work</h2>
+      <div className="chapter-inner chapter-center">
+        <div className="work-header">
+          <div className="sec-head" style={{ marginBottom: 0 }}>
+            <span className="sec-eyebrow">Selected Work</span>
+            <h2 className="sec-title">Projects</h2>
           </div>
 
           <div className="filter-tabs" role="group" aria-label="Filter projects by domain">
@@ -39,44 +40,46 @@ export function Projects() {
           </div>
         </div>
 
-        <div className="index-list">
+        <div className="work-list">
           {filtered.map((project) => {
             const isOpen = openId === project.id;
             return (
-              <article key={project.id} className="index-item" data-open={isOpen}>
+              <article key={project.id} className="surface-card work-item" data-open={isOpen}>
                 <button
                   type="button"
-                  className="index-trigger"
+                  className="work-trigger"
                   aria-expanded={isOpen}
                   onClick={() => toggleProject(project.id)}
                 >
-                  <div className="index-name-col">
-                    <span className="index-name">{project.name}</span>
-                    <span className="index-sub">{project.subtitle}</span>
+                  <div className="work-name-col">
+                    <span className="work-name">{project.name}</span>
+                    <span className="work-sub">{project.subtitle}</span>
                   </div>
 
-                  <span className="index-domain">{project.category}</span>
+                  <span className="work-domain">{project.category}</span>
 
-                  <span className="index-metric">{project.metric}</span>
+                  <span className="accent-pill">{project.metric}</span>
 
-                  <span className="index-plus" aria-hidden="true">
+                  <span className="work-plus" aria-hidden="true">
                     +
                   </span>
                 </button>
 
-                <div className="index-expand">
-                  <div className="index-expand-inner">
-                    <div className="index-expand-body">
+                <div className="work-expand">
+                  <div className="work-expand-inner">
+                    <div className="work-expand-body">
                       <div>
-                        <p className="index-summary">{project.summary}</p>
-                        <div className="mono-tags">
+                        <p className="work-summary">{project.summary}</p>
+                        <div className="chip-row">
                           {project.stack.map((tech) => (
-                            <span key={tech}>{tech}</span>
+                            <span key={tech} className="chip">
+                              {tech}
+                            </span>
                           ))}
                         </div>
                       </div>
 
-                      <ul className="index-bullets">
+                      <ul className="clean-bullets">
                         {project.highlights.map((bullet) => (
                           <li key={bullet}>{bullet}</li>
                         ))}

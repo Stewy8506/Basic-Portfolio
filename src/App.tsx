@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Lenis from 'lenis';
 import { Nav, type SectionId } from './components/Nav';
 import { Hero } from './components/Hero';
 import { Experience } from './components/Experience';
@@ -22,11 +23,31 @@ export function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('hero');
 
   useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lenis = reducedMotion
+      ? null
+      : new Lenis({
+          autoRaf: true,
+          lerp: 0.09,
+          smoothWheel: true,
+          anchors: true,
+        });
+
     const hash = window.location.hash.replace('#', '') as SectionId;
     if (hash && SECTION_IDS.includes(hash)) {
       const target = document.getElementById(hash);
-      target?.scrollIntoView({ behavior: 'auto' });
+      if (target) {
+        if (lenis) {
+          lenis.scrollTo(target, { immediate: true });
+        } else {
+          target.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
+        }
+      }
     }
+
+    return () => {
+      lenis?.destroy();
+    };
   }, []);
 
   useEffect(() => {

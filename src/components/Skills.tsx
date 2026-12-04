@@ -3,23 +3,25 @@ import { SKILL_GROUPS } from '../data/portfolio';
 export function Skills() {
   return (
     <section id="skills" className="chapter">
-      <div className="chapter-inner">
-        <div className="chapter-header">
-          <h2 className="chapter-title">Technical Stack</h2>
-          <span className="chapter-index">6 Core Domains</span>
+      <div className="chapter-inner chapter-center">
+        <div className="sec-head">
+          <span className="sec-eyebrow">Technical Stack</span>
+          <h2 className="sec-title">Tools &amp; Technologies</h2>
         </div>
 
-        <div className="skills-matrix">
+        <div className="skills-grid">
           {SKILL_GROUPS.map((group) => (
-            <div key={group.label} className="skill-block">
-              <h3 className="skill-block-label">{group.label}</h3>
-              <p className="skill-block-items">{group.items.join(', ')}</p>
-            </div>
+            <article key={group.label} className="surface-card skill-card">
+              <h3 className="skill-card-label">{group.label}</h3>
+              <div className="chip-row">
+                {group.items.map((item) => (
+                  <span key={item} className="chip">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </article>
           ))}
-        </div>
-
-        <div className="section-foot-note">
-          <span>Languages, Frameworks, Systems Tooling &amp; Embedded Firmware</span>
         </div>
       </div>
     </section>

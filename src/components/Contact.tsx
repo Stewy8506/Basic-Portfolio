@@ -17,14 +17,9 @@ export function Contact() {
   return (
     <section id="contact" className="chapter">
       <div className="chapter-inner">
-        <div className="chapter-header">
-          <h2 className="chapter-title">Contact</h2>
-          <span className="chapter-index">Open to engineering roles</span>
-        </div>
-
         <div className="finale-body">
-          <p className="finale-prompt">Let’s build something fast and reliable.</p>
-          <p className="finale-headline">Reach out directly by email.</p>
+          <span className="sec-eyebrow">Contact</span>
+          <h2 className="finale-headline">Let’s build something fast and reliable.</h2>
 
           <div className="finale-email-row">
             <a href={`mailto:${PROFILE.email}`} className="finale-email-link">
@@ -33,7 +28,7 @@ export function Contact() {
 
             <button
               type="button"
-              className="btn-flood"
+              className="btn-flood btn-flood-solid"
               data-copied={copied}
               onClick={handleCopy}
             >

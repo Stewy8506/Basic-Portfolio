@@ -12,8 +12,10 @@ export interface ProjectItem {
 }
 
 export interface ExperienceTrack {
+  badge: string;
   title: string;
   summary: string;
+  points: string[];
   stack: string[];
 }
 
@@ -32,14 +34,15 @@ export interface EducationItem {
   degree: string;
   institution: string;
   period: string;
+  detail?: string;
 }
 
 export const PROFILE = {
   name: 'Anuvab Das',
   role: 'Full-Stack Software & Embedded Systems Engineer',
   location: 'Kolkata, India',
-  status: 'B.Tech ECE, Class of 2028',
-  bio: 'Third-year Electronics & Communication Engineering student shipping end-to-end systems: from native Rust developer tooling and multi-agent AI platforms to production shop-floor software at Volvo Eicher and multi-MCU firmware.',
+  status: 'B.Tech ECE ’28',
+  bio: 'Third-year ECE student building end-to-end systems—from native Rust developer tooling and multi-agent AI platforms to production shop-floor software at Volvo Eicher and multi-MCU firmware.',
   email: 'dasanuvab38@gmail.com',
   phone: '+91 6289434459',
   links: [
@@ -50,30 +53,33 @@ export const PROFILE = {
 };
 
 export const EXPERIENCE = {
-  company: 'Volvo Eicher Commercial Vehicles Ltd',
+  company: 'Volvo Eicher Commercial Vehicles',
   role: 'Software Engineering Intern',
   location: 'Pithampur Plant, Indore',
   period: 'Summer 2026',
   facility: 'Heavy Duty Truck Cab Facility',
-  deliverables: [
-    'Relational Schema Design',
-    'Row-Level Security Policies',
-    'Supabase Realtime Sync',
-    'ExcelJS & PPTX Reports',
-    'Web + Flutter Frontends',
-  ],
   tracks: [
     {
-      title: 'Shop-Floor Production Tracking System',
-      summary:
-        'Built a dual-platform production tracking system for the Heavy Duty Truck Cab Facility: a Next.js 16 / React 19 shop-floor data entry portal matching existing spreadsheet workflows, paired with a Flutter management analytics dashboard sharing a single Supabase/PostgreSQL backend with Row-Level Security and Realtime sync.',
-      stack: ['Next.js 16', 'React 19', 'Flutter', 'Supabase', 'PostgreSQL RLS', 'ExcelJS / PPTX'],
+      badge: 'Web + Mobile',
+      title: 'Production Tracking System',
+      summary: 'Dual-platform shop-floor portal and executive analytics app synced in real time.',
+      points: [
+        'Next.js 16 / React 19 shop-floor portal matching existing spreadsheet workflows',
+        'Flutter analytics dashboard sharing one Supabase/PostgreSQL backend with RLS',
+        'Automated ExcelJS & PPTX shift report generation',
+      ],
+      stack: ['Next.js 16', 'React 19', 'Flutter', 'Supabase', 'PostgreSQL RLS'],
     },
     {
-      title: 'Technician Certification & Skills-Matrix Platform',
-      summary:
-        'Designed and built a role-based technician certification platform replacing a manual, paper-based assessment workflow, using server-side PostgreSQL RPCs (SECURITY DEFINER) to make grading and promotion decisions tamper-proof.',
-      stack: ['React 19', 'TypeScript', 'Supabase', 'PostgreSQL RPC', 'Realtime Sync'],
+      badge: 'Security & RPC',
+      title: 'Technician Certification Platform',
+      summary: 'Role-based skills-matrix replacing manual paper assessments on the plant floor.',
+      points: [
+        'Tamper-proof grading & promotion logic via PostgreSQL SECURITY DEFINER RPCs',
+        'Relational schema design and strict Row-Level Security policy authorship',
+        'Live assessment tracking across React 19 & TypeScript',
+      ],
+      stack: ['React 19', 'TypeScript', 'Supabase', 'PostgreSQL RPC', 'Realtime'],
     },
   ] satisfies ExperienceTrack[],
 };
@@ -89,10 +95,10 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'Local-first codebase analyzer rendering interactive 2D and 3D force-directed dependency graphs with blast-radius refactor simulation.',
     highlights: [
-      'Non-blocking Rust AST parsing via oxc-parser (~1,850,000 lines in 4.22s on an Apple M4 MacBook Air, 24GB RAM) plus tree-sitter support for Python, Rust, Dart, C, and C++.',
-      'DFS-based blast-radius simulation: select any node to preview downstream breaking risk and required type adjustments.',
-      'OpenAI, Google Gemini, and local AI (Ollama, LM Studio) endpoints for semantic domain mapping, disk-writing refactors, and file-scoped Q&A.',
-      'Dead code detection, circular dependency highlighting, Git churn heatmaps, CVE/OSV vulnerability scanning, and SQLite snapshot diffing.',
+      'Non-blocking Rust AST parsing via oxc-parser (~1.85M lines in 4.22s on M4 MacBook Air) + tree-sitter for Python, Rust, Dart, C, and C++',
+      'DFS blast-radius simulation highlighting downstream breaking risks and type adjustments',
+      'OpenAI, Gemini, and local AI (Ollama, LM Studio) endpoints for semantic domain mapping, disk refactors, and file-scoped Q&A',
+      'Dead code detection, circular dependency graphs, Git churn heatmaps, CVE/OSV scanning, and SQLite snapshot diffing',
     ],
   },
   {
@@ -103,11 +109,11 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Flutter', 'ESP32-S3', 'FreeRTOS', 'STM32', 'BLE', 'DSP'],
     metric: '5-sensor fusion + ANC DSP',
     summary:
-      'Connected rider safety system pairing multi-MCU crash detection and adaptive active noise cancellation with a voice-controlled Flutter app.',
+      'Connected rider safety system pairing multi-MCU crash detection and adaptive noise cancellation with a voice-controlled Flutter app.',
     highlights: [
-      'Companion Flutter app with an AI voice assistant, Google Maps turn-by-turn navigation, STT/TTS, contact calling, and real-time BLE telemetry.',
-      'Adaptive Active Noise Cancellation software pipeline with real-time DSP processing, dual-microphone feedback, and A2DP audio integration.',
-      'Synchronized dual-protocol wireless stack (BLE + A2DP) and multi-MCU firmware (ESP32-S3/FreeRTOS, ATTINY85, STM32F401CCU6) with 5-sensor crash fusion.',
+      'Flutter companion app with AI voice assistant, Google Maps turn-by-turn navigation, STT/TTS, calling, and live BLE telemetry',
+      'Adaptive Active Noise Cancellation pipeline with real-time DSP, dual-mic feedback, and A2DP audio',
+      'Dual-protocol wireless stack (BLE + A2DP) on multi-MCU firmware (ESP32-S3/FreeRTOS, ATTINY85, STM32F401CCU6) with 5-sensor crash fusion',
     ],
   },
   {
@@ -116,28 +122,28 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Multi-Agent LinkedIn Content Platform',
     category: 'Full-Stack & AI',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'SSE Streaming', 'Playwright', 'Vitest'],
-    metric: 'Peer-critique + live RAG loop',
+    metric: 'Peer-critique + RAG loop',
     summary:
       'Collaborative multi-agent copywriting workspace with bidirectional peer critique, engagement-driven RAG optimization, and focus-group simulation.',
     highlights: [
-      'Three-agent copywriting panel, bidirectional peer-critique arena, and a Master Synthesizer for recursive draft refinement.',
-      'Self-optimizing RAG loop capturing live views and likes to automate few-shot learning for future generation cycles.',
-      'Multi-source failover trend-scraping, four-persona AI focus-group A/B simulation, and AES-256-GCM encrypted multi-provider LLM credentials.',
+      'Three-agent copywriting panel, bidirectional peer-critique arena, and Master Synthesizer for recursive refinement',
+      'Self-optimizing RAG loop capturing live views and likes to automate few-shot learning',
+      'Failover trend-scraping, 4-persona AI focus-group A/B testing, and AES-256-GCM encrypted multi-provider LLM credentials',
     ],
   },
   {
     id: 'nexusaid',
     name: 'NexusAid',
-    subtitle: 'Disaster Relief & Crowdfunding (Team Project)',
+    subtitle: 'Disaster Relief & Crowdfunding',
     category: 'Full-Stack & AI',
     stack: ['Next.js 16', 'Firebase', 'Solidity', 'Razorpay', 'Gemini AI'],
-    metric: 'Fiat + Polygon smart contracts',
+    metric: 'Fiat + Polygon transparency',
     summary:
-      'Web3-integrated disaster relief platform combining Razorpay fiat donations with on-chain Polygon transparency and Gemini AI disaster intelligence.',
+      'Web3-integrated disaster relief platform combining Razorpay fiat donations with Polygon smart contracts and Gemini AI disaster intelligence.',
     highlights: [
-      'Built database-backed backend features across the live event feed, donation panels, and campaign management.',
-      'Combined fiat payment flows via Razorpay with verifiable Solidity smart contracts on Polygon.',
-      'Integrated Gemini AI for disaster intelligence monitoring and automated event description generation across Next.js API routes.',
+      'Database-backed backend features across the live event feed, donation panels, and campaign management',
+      'Combined fiat payment flows via Razorpay with verifiable Solidity smart contracts on Polygon',
+      'Gemini AI disaster intelligence monitoring and automated event descriptions across Next.js API routes',
     ],
   },
   {
@@ -148,11 +154,11 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['React Native', 'Firebase', 'Zustand', 'Android Native Modules'],
     metric: '~10 active beta testers',
     summary:
-      'Solo-shipped React Native habit scheduler and multiplayer social focus app featuring a custom Java Android native module for Do Not Disturb control.',
+      'Solo-shipped React Native habit scheduler and multiplayer focus app featuring a custom Java Android native module for Do Not Disturb control.',
     highlights: [
-      'Rule-based habit recurrence engine and real-time multiplayer social focus sessions wrapped in a custom neumorphic design system.',
-      'Custom Java Android native module (DND-controller) interfacing Android system APIs for automatic Do Not Disturb scheduling.',
-      'Real-time Firebase onSnapshot sync across friends, messages, focus groups, and notifications with Zustand and AsyncStorage offline-first persistence.',
+      'Rule-based habit recurrence engine and real-time multiplayer focus sessions in a custom neumorphic UI',
+      'Custom Java Android native module (DND-controller) interfacing Android system APIs for automatic DND scheduling',
+      'Firebase onSnapshot real-time sync with Zustand + AsyncStorage offline-first persistence',
     ],
   },
 ];
@@ -160,7 +166,7 @@ export const PROJECTS: ProjectItem[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     label: 'Languages',
-    items: ['TypeScript', 'JavaScript (ES6+)', 'Rust', 'C', 'C++', 'Python', 'Java', 'Dart', 'HTML5', 'CSS3'],
+    items: ['TypeScript', 'JavaScript', 'Rust', 'C', 'C++', 'Python', 'Java', 'Dart', 'HTML5', 'CSS3'],
   },
   {
     label: 'Frontend & Mobile',
@@ -172,7 +178,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     label: 'Desktop & Systems',
-    items: ['Rust', 'Tauri v2', 'oxc-parser', 'tree-sitter', 'Rayon', 'portable-pty', 'WebGL / Three.js'],
+    items: ['Rust', 'Tauri v2', 'oxc-parser', 'tree-sitter', 'Rayon', 'portable-pty', 'Three.js'],
   },
   {
     label: 'Embedded & IoT',
@@ -211,16 +217,20 @@ export const LEADERSHIP = {
   organization: 'IgniteX Club, RCCIIT',
   role: 'App Lead',
   period: '2026 – Present',
-  history: 'IoT & Robotics Sub-Core Associate (2025 – 2026) · Student Member (2024 – 2025)',
+  history: [
+    { role: 'IoT & Robotics Sub-Core Associate', period: '2025 – 2026' },
+    { role: 'Student Member', period: '2024 – 2025' },
+  ],
   summary:
-    'Leading app development initiatives at IgniteX Club after serving as IoT & Robotics Sub-Core Associate, where I mentored 15+ junior students on building a race and obstacle-avoidance robot for Techtrix.',
+    'Leading club app development initiatives; previously mentored 15+ junior students on building a race & obstacle-avoidance robot for Techtrix.',
 };
 
 export const EDUCATION: EducationItem[] = [
   {
-    degree: 'B.Tech, Electronics & Communication Engineering',
-    institution: 'RCC Institute of Information Technology, MAKAUT',
-    period: '2024–2028',
+    degree: 'B.Tech in Electronics & Communication Engineering',
+    institution: 'RCC Institute of Information Technology, MAKAUT University',
+    period: '2024 – 2028',
+    detail: 'Undergraduate · Third Year',
   },
   {
     degree: 'Class XII, CBSE',
