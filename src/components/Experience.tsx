@@ -1,41 +1,43 @@
-import { EXPERIENCE } from '../data/portfolio';
+import { TRACK_RECORD } from '../data/portfolio';
 
 export function Experience() {
   return (
     <section id="experience" className="chapter">
       <div className="chapter-inner chapter-center">
-        <div className="editorial-head">
-          <h2 className="editorial-title">
-            <span className="serif-italic">Volvo Eicher</span> Commercial Vehicles.
+        <div className="track-head">
+          <h2 className="track-title">
+            Track Record
+            <br />
+            <span className="track-title-accent">
+              &amp; <span className="serif-italic">Roles.</span>
+            </span>
           </h2>
-          <div className="editorial-meta-right">
-            <span className="tactile-pill">{EXPERIENCE.period.toUpperCase()} · {EXPERIENCE.location.toUpperCase()}</span>
-            <p className="editorial-role">
-              {EXPERIENCE.role} — {EXPERIENCE.facility}
-            </p>
-          </div>
+
+          <p className="track-lead">{TRACK_RECORD.lead}</p>
         </div>
 
-        <div className="exp-cards">
-          {EXPERIENCE.tracks.map((track) => (
-            <article key={track.title} className="tactile-card exp-card">
-              <div className="exp-card-top">
-                <span className="cyan-tag">{track.badge}</span>
+        <div className="track-list">
+          {TRACK_RECORD.roles.map((item) => (
+            <article key={`${item.role}-${item.period}`} className="track-row">
+              <div className="track-meta">
+                <div className="track-period">
+                  {item.current && <span className="track-live-dot" aria-hidden="true" />}
+                  <span>{item.period}</span>
+                </div>
+                <div className="track-location">{item.location}</div>
               </div>
-              <h3 className="exp-card-title">{track.title}</h3>
-              <p className="exp-card-summary">{track.summary}</p>
-              <ul className="clean-bullets">
-                {track.points.map((point) => (
-                  <li key={point}>{point}</li>
+
+              <div className="track-role-col">
+                <h3 className="track-role">{item.role}</h3>
+                <div className="track-org">{item.org}</div>
+                <p className="track-summary">{item.summary}</p>
+              </div>
+
+              <ul className="track-bullets">
+                {item.highlights.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
                 ))}
               </ul>
-              <div className="chip-row">
-                {track.stack.map((tech) => (
-                  <span key={tech} className="chip">
-                    {tech}
-                  </span>
-                ))}
-              </div>
             </article>
           ))}
         </div>

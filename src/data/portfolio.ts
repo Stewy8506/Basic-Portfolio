@@ -11,12 +11,14 @@ export interface ProjectItem {
   highlights: string[];
 }
 
-export interface ExperienceTrack {
-  badge: string;
-  title: string;
+export interface RoleEntry {
+  period: string;
+  location: string;
+  current?: boolean;
+  role: string;
+  org: string;
   summary: string;
-  points: string[];
-  stack: string[];
+  highlights: string[];
 }
 
 export interface SkillGroup {
@@ -52,36 +54,49 @@ export const PROFILE = {
   ],
 };
 
-export const EXPERIENCE = {
-  company: 'Volvo Eicher Commercial Vehicles',
-  role: 'Software Engineering Intern',
-  location: 'Pithampur Plant, Indore',
-  period: 'Summer 2026',
-  facility: 'Heavy Duty Truck Cab Facility',
-  tracks: [
+export const TRACK_RECORD = {
+  lead: 'A history of shipping resilient web applications, embedded firmware, and production systems.',
+  roles: [
     {
-      badge: 'Web + Mobile',
-      title: 'Production Tracking System',
-      summary: 'Dual-platform shop-floor portal and executive analytics app synced in real time.',
-      points: [
-        'Next.js 16 / React 19 shop-floor portal matching existing spreadsheet workflows',
-        'Flutter analytics dashboard sharing one Supabase/PostgreSQL backend with RLS',
-        'Automated ExcelJS & PPTX shift report generation',
+      period: '2026 JULY – AUGUST',
+      location: 'Pithampur, India',
+      role: 'Software Engineering Intern',
+      org: '@Volvo Eicher Commercial Vehicles',
+      summary:
+        'Architected and delivered production-grade full-stack systems to digitize shop-floor production tracking and technician certification workflows for the Heavy Duty Truck Cab Facility.',
+      highlights: [
+        'Engineered a real-time production tracking system with Next.js 16, React 19, Flutter, and Supabase/PostgreSQL.',
+        'Built a role-based technician certification & skills-matrix platform using server-side PostgreSQL RPCs (SECURITY DEFINER) to replace manual paper grading.',
+        'Designed relational schemas, Row-Level Security policies, real-time sync, and automated ExcelJS/PPTX reporting across both systems.',
       ],
-      stack: ['Next.js 16', 'React 19', 'Flutter', 'Supabase', 'PostgreSQL RLS'],
     },
     {
-      badge: 'Security & RPC',
-      title: 'Technician Certification Platform',
-      summary: 'Role-based skills-matrix replacing manual paper assessments on the plant floor.',
-      points: [
-        'Tamper-proof grading & promotion logic via PostgreSQL SECURITY DEFINER RPCs',
-        'Relational schema design and strict Row-Level Security policy authorship',
-        'Live assessment tracking across React 19 & TypeScript',
+      period: '2026 SEPTEMBER – PRESENT',
+      location: 'Kolkata, India',
+      current: true,
+      role: 'App Lead',
+      org: '@IgniteX Club of RCCIIT',
+      summary:
+        'Leading mobile application development initiatives at IgniteX Club of RCCIIT, overseeing application architecture, development, and technical execution while mentoring junior developers.',
+      highlights: [
+        'Lead mobile application development at IgniteX Club of RCCIIT, guiding app architecture, cross-platform builds, and release execution.',
+        'Mentor student developers through hands-on code reviews, architecture planning, and shipping club software projects.',
       ],
-      stack: ['React 19', 'TypeScript', 'Supabase', 'PostgreSQL RPC', 'Realtime'],
     },
-  ] satisfies ExperienceTrack[],
+    {
+      period: '2025 DECEMBER – 2026 JULY',
+      location: 'Kolkata, India',
+      role: 'IoT & Robotics Associate',
+      org: '@IgniteX Club of RCCIIT',
+      summary:
+        'Contributed across robotics, embedded systems, IoT, and technical event operations while mentoring junior members and leading hands-on hardware initiatives.',
+      highlights: [
+        'Mentored 15+ junior students on building a race and obstacle-avoidance robot for Techtrix.',
+        'Designed and prototyped IoT and robotics systems spanning hardware integration, firmware, and real-time telemetry.',
+        'Supported technical workshops, debugging sessions, and club engineering operations (Student Member, Aug 2024 – Nov 2025).',
+      ],
+    },
+  ] satisfies RoleEntry[],
 };
 
 export const PROJECTS: ProjectItem[] = [
