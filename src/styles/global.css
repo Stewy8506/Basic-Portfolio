@@ -461,6 +461,7 @@ button {
   object-fit: contain;
   object-position: bottom center;
   filter: contrast(1.03) drop-shadow(0 16px 36px rgba(14, 17, 22, 0.1));
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
 }
 
 .hero-scroll-indicator {
@@ -503,7 +504,7 @@ button {
   align-self: end;
   z-index: 3;
   width: 100%;
-  max-width: 440px;
+  max-width: 470px;
   margin-bottom: 18px;
   display: grid;
   gap: 18px;
@@ -543,7 +544,14 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+  gap: 16px 20px;
+}
+
+.hero-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
 }
 
 .hero-text-cta {
@@ -1077,22 +1085,27 @@ button {
 /* Contact Finale */
 .finale-chapter {
   overflow: hidden;
+  min-height: 78svh;
 }
 
 .finale-inner {
+  max-width: 1040px;
+  margin: 0 auto;
   justify-content: space-between;
 }
 
 .finale-body {
   margin: auto 0;
-  padding: 40px 0;
+  padding: 48px 0;
   display: grid;
-  gap: 20px;
+  justify-items: center;
+  text-align: center;
+  gap: 22px;
 }
 
 .finale-headline {
   margin: 0;
-  font-size: clamp(2.35rem, 1.5rem + 3.6vw, 4.6rem);
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.02;
@@ -1103,6 +1116,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 20px;
 }
 
@@ -1174,8 +1188,8 @@ button {
 
   .hero-cutout-img {
     height: clamp(280px, 42svh, 390px);
-    mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
   }
 
   .hero-editorial-block {
@@ -1268,7 +1282,8 @@ button {
   .drawer-link,
   .work-name-col,
   .work-expand,
-  .work-plus {
+  .work-plus,
+  .hero-cutout-img {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;

@@ -33,12 +33,26 @@ export function App() {
           anchors: true,
         });
 
+    const cutout = document.querySelector<HTMLElement>('[data-hero-parallax]');
+    const hero = document.getElementById('hero');
+
+    const updateParallax = (scrollY: number) => {
+      if (!cutout || !hero) return;
+      const clamped = Math.max(0, Math.min(scrollY, hero.offsetHeight));
+      cutout.style.setProperty('--parallax-y', `${(clamped * 0.22).toFixed(2)}px`);
+    };
+
+    const unsubscribeScroll = lenis?.on('scroll', ({ scroll }) => {
+      updateParallax(scroll);
+    });
+
     const hash = window.location.hash.replace('#', '') as SectionId;
     if (hash && SECTION_IDS.includes(hash)) {
       const target = document.getElementById(hash);
       if (target) {
         if (lenis) {
           lenis.scrollTo(target, { immediate: true });
+          updateParallax(target.offsetTop);
         } else {
           target.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
         }
@@ -46,6 +60,7 @@ export function App() {
     }
 
     return () => {
+      unsubscribeScroll?.();
       lenis?.destroy();
     };
   }, []);

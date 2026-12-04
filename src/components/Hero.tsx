@@ -13,6 +13,7 @@ export function Hero() {
             src="/anuvab-character.png"
             alt="Anuvab Das"
             className="hero-cutout-img"
+            data-hero-parallax
           />
         </div>
 
@@ -48,15 +49,27 @@ export function Hero() {
               </span>
             </a>
 
-            <a
-              href={PROFILE.links[1].href}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="hero-text-cta"
-            >
-              <span>GITHUB</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+            <div className="hero-social-links">
+              <a
+                href={PROFILE.links[1].href}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="hero-text-cta"
+              >
+                <span>GITHUB</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href={PROFILE.links[2].href}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="hero-text-cta"
+              >
+                <span>LINKEDIN</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
