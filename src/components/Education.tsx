@@ -4,19 +4,21 @@ export function Education() {
   return (
     <section id="education" className="chapter">
       <div className="chapter-inner chapter-center">
-        <div className="sec-head">
-          <span className="sec-eyebrow">Academic Background</span>
-          <h2 className="sec-title">Education</h2>
+        <div className="editorial-head">
+          <h2 className="editorial-title">
+            <span className="serif-italic">Academic</span> Foundation.
+          </h2>
+          <span className="tactile-pill">KOLKATA · INDIA</span>
         </div>
 
         <div className="edu-cards">
           {EDUCATION.map((edu, index) => (
             <article
               key={edu.degree}
-              className={`surface-card edu-card ${index === 0 ? 'edu-card-primary' : ''}`}
+              className={`tactile-card edu-card ${index === 0 ? 'edu-card-primary' : ''}`}
             >
               <div className="edu-card-top">
-                <span className="accent-pill">{edu.period}</span>
+                <span className="cyan-tag">{edu.period}</span>
                 {edu.detail && <span className="edu-detail">{edu.detail}</span>}
               </div>
               <div className="edu-card-body">

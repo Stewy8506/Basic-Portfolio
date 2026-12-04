@@ -4,19 +4,23 @@ export function Experience() {
   return (
     <section id="experience" className="chapter">
       <div className="chapter-inner chapter-center">
-        <div className="sec-head">
-          <span className="sec-eyebrow">Experience · {EXPERIENCE.period}</span>
-          <h2 className="sec-title">{EXPERIENCE.company}</h2>
-          <p className="sec-sub">
-            {EXPERIENCE.role} · {EXPERIENCE.facility} · {EXPERIENCE.location}
-          </p>
+        <div className="editorial-head">
+          <h2 className="editorial-title">
+            <span className="serif-italic">Volvo Eicher</span> Commercial Vehicles.
+          </h2>
+          <div className="editorial-meta-right">
+            <span className="tactile-pill">{EXPERIENCE.period.toUpperCase()} · {EXPERIENCE.location.toUpperCase()}</span>
+            <p className="editorial-role">
+              {EXPERIENCE.role} — {EXPERIENCE.facility}
+            </p>
+          </div>
         </div>
 
         <div className="exp-cards">
           {EXPERIENCE.tracks.map((track) => (
-            <article key={track.title} className="surface-card exp-card">
+            <article key={track.title} className="tactile-card exp-card">
               <div className="exp-card-top">
-                <span className="accent-pill">{track.badge}</span>
+                <span className="cyan-tag">{track.badge}</span>
               </div>
               <h3 className="exp-card-title">{track.title}</h3>
               <p className="exp-card-summary">{track.summary}</p>

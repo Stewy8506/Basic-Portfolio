@@ -19,11 +19,10 @@ export function Projects() {
   return (
     <section id="work" className="chapter">
       <div className="chapter-inner chapter-center">
-        <div className="work-header">
-          <div className="sec-head" style={{ marginBottom: 0 }}>
-            <span className="sec-eyebrow">Selected Work</span>
-            <h2 className="sec-title">Projects</h2>
-          </div>
+        <div className="editorial-head">
+          <h2 className="editorial-title">
+            <span className="serif-italic">Selected</span> Works.
+          </h2>
 
           <div className="filter-tabs" role="group" aria-label="Filter projects by domain">
             {CATEGORIES.map((category) => (
@@ -44,7 +43,7 @@ export function Projects() {
           {filtered.map((project) => {
             const isOpen = openId === project.id;
             return (
-              <article key={project.id} className="surface-card work-item" data-open={isOpen}>
+              <article key={project.id} className="tactile-card work-item" data-open={isOpen}>
                 <button
                   type="button"
                   className="work-trigger"
@@ -58,7 +57,7 @@ export function Projects() {
 
                   <span className="work-domain">{project.category}</span>
 
-                  <span className="accent-pill">{project.metric}</span>
+                  <span className="cyan-tag">{project.metric}</span>
 
                   <span className="work-plus" aria-hidden="true">
                     +

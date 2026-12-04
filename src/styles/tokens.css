@@ -1,34 +1,40 @@
 :root {
-  /* Palette: Architectural paper + carbon ink + restrained cobalt blue accent */
-  --ground: #f5f7fa;
+  /* Pinned Topographic Tactile Editorial Palette */
+  --ground: #f7f9fb;
   --surface: #ffffff;
-  --ink: #0d1117;
-  --ink-2: #2d3642;
-  --muted: #4b5563;
-  --line: rgba(13, 17, 23, 0.11);
-  --line-strong: rgba(13, 17, 23, 0.24);
+  --ink: #0e1116;
+  --ink-2: #2b323d;
+  --muted: #525b68;
+  --line: rgba(14, 17, 22, 0.14);
+  --border-ink: #0e1116;
 
-  /* Accent: used strictly for active indicators, focus rings, and key interactions */
-  --accent: #1d4ed8;
-  --accent-soft: rgba(29, 78, 216, 0.06);
-  --accent-ink: #ffffff;
+  /* Signature Cyan-Blue Accent */
+  --accent: #00d1ff;
+  --accent-hover: #22d9ff;
+  --accent-soft: rgba(0, 209, 255, 0.12);
+  --accent-deep: #007ea7;
+  --accent-ink: #0e1116;
 
   /* Typography */
   --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Larger, comfortable reading scale */
-  --t-mega: clamp(3.25rem, 1.2rem + 6vw, 6.5rem);
-  --t-xl: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem);
-  --t-l: clamp(1.45rem, 1.2rem + 0.9vw, 2rem);
-  --t-m: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem);
-  --t-body: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
-  --t-s: clamp(0.95rem, 0.92rem + 0.12vw, 1.03rem);
-  --t-xs: 0.8125rem;
+  /* Fluid Type Scale */
+  --t-hero-serif: clamp(2.15rem, 1.4rem + 2.4vw, 3.35rem);
+  --t-xl: clamp(2.1rem, 1.45rem + 2.3vw, 3.25rem);
+  --t-l: clamp(1.35rem, 1.12rem + 0.8vw, 1.85rem);
+  --t-m: clamp(1.12rem, 1.02rem + 0.35vw, 1.32rem);
+  --t-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --t-s: clamp(0.92rem, 0.9rem + 0.1vw, 0.98rem);
+  --t-xs: 0.78rem;
 
-  /* Layout & Motion */
-  --gutter: clamp(22px, 4vw, 56px);
-  --max-width: 1200px;
+  /* Layout & Tactile Shadows */
+  --gutter: clamp(20px, 4vw, 48px);
+  --max-width: 1280px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --shadow-tactile: 3px 3px 0 #0e1116;
+  --shadow-tactile-sm: 2px 2px 0 #0e1116;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --radius: 4px;
 }

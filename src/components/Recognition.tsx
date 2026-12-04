@@ -4,29 +4,31 @@ export function Recognition() {
   return (
     <section id="recognition" className="chapter">
       <div className="chapter-inner chapter-center">
-        <div className="sec-head">
-          <span className="sec-eyebrow">Recognition · 2024–2026</span>
-          <h2 className="sec-title">Honors &amp; Leadership</h2>
+        <div className="editorial-head">
+          <h2 className="editorial-title">
+            <span className="serif-italic">Honors &amp;</span> Leadership.
+          </h2>
+          <span className="tactile-pill">2024 – PRESENT</span>
         </div>
 
         <div className="grid-12 honors-grid">
           <div className="honors-left">
-            <div className="surface-list">
+            <div className="tactile-card surface-list">
               {ACHIEVEMENTS.map((item) => (
                 <div key={item.event} className="honor-row">
                   <div>
                     <div className="honor-event">{item.event}</div>
                     <div className="honor-org">{item.organizer}</div>
                   </div>
-                  <span className="accent-pill">{item.title}</span>
+                  <span className="cyan-tag">{item.title}</span>
                 </div>
               ))}
             </div>
           </div>
 
           <div className="honors-right">
-            <article className="surface-card lead-card">
-              <span className="accent-pill">{LEADERSHIP.period}</span>
+            <article className="tactile-card lead-card">
+              <span className="cyan-tag">{LEADERSHIP.period}</span>
               <h3 className="lead-org">{LEADERSHIP.organization}</h3>
               <p className="lead-role">{LEADERSHIP.role}</p>
               <p className="lead-summary">{LEADERSHIP.summary}</p>
